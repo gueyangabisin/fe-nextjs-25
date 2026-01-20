@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { toast } from 'react-toastify';
-import { serviceDestroy } from '@/services/services';
+import React, { useState } from "react";
+import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
+import { toast } from "react-toastify";
+import { serviceDestroy } from "@/services/services";
 
 interface ConfirmDeleteProps {
   isOpen: boolean;
@@ -34,7 +34,7 @@ export default function ConfirmDelete({
       if (response.error) {
         toast.error(response.message);
       } else {
-        toast.success(response.data.message);
+        toast.success(response.data?.message ?? response.message ?? "Success");
         if (refresh) {
           await refresh();
         }
@@ -55,7 +55,7 @@ export default function ConfirmDelete({
       aria-describedby="alert-dialog-description"
     >
       <DialogTitle id="alert-dialog-title">
-        {`Are you sure you want to delete `}{' '}
+        {`Are you sure you want to delete `}{" "}
         <span className="text-red-500">{name}</span>?
       </DialogTitle>
       <DialogContent>

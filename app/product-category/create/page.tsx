@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import Layout from '@/components/ui/Layout';
-import { serviceStore } from '@/services/services';
-import { Button, TextField } from '@mui/material';
-import React, { useState } from 'react';
-import { toast } from 'react-toastify'; // jalan / install terlebih dahulu: npm install react-toastify, tambahkan <ToastContainer /> pada app/layout.tsx
-import Cookies from 'js-cookie';
-import { useRouter } from 'next/navigation';
+import Layout from "@/components/ui/Layout";
+import { serviceStore } from "@/services/services";
+import { Button, TextField } from "@mui/material";
+import React, { useState } from "react";
+import { toast } from "react-toastify"; // jalan / install terlebih dahulu: npm install react-toastify, tambahkan <ToastContainer /> pada app/layout.tsx
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
 
 export default function ProductCategoryCreate() {
   const [isLoading, setIsLoading] = useState(false);
@@ -25,13 +25,13 @@ export default function ProductCategoryCreate() {
     try {
       const submitData = new FormData(e.currentTarget);
 
-      const response = await serviceStore('categories', submitData);
+      const response = await serviceStore("categories", submitData);
       if (response.error) {
-        if (response.message == 'Token has expired') {
-          Cookies.remove('token');
-          router.push('/');
+        if (response.message == "Token has expired") {
+          Cookies.remove("token");
+          router.push("/");
         } else if (response.message) {
-          if (typeof response.message === 'object') {
+          if (typeof response.message === "object") {
             Object.entries(response.message).forEach(([key, value]) => {
               if (Array.isArray(value)) {
                 setIsError((prevError) => ({ ...prevError, [key]: true }));
@@ -43,12 +43,12 @@ export default function ProductCategoryCreate() {
           }
         }
       } else {
-        toast.success(response.data.message);
-        router.push('/product-category');
+        toast.success(response.message);
+        router.push("/product-category");
       }
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Something went wrong';
+        error instanceof Error ? error.message : "Something went wrong";
       toast.error(message);
     } finally {
       setIsLoading(false);

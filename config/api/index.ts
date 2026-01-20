@@ -23,9 +23,9 @@ export default async function callAPI({
   } else if (token) {
     const tokenCookies = Cookies.get('token');
     if (tokenCookies) {
-      const jwtToken = atob(tokenCookies);
+      const tokenDecoded = atob(tokenCookies);
       headers = {
-        Authorization: `Bearer ${jwtToken}`,
+        Authorization: `Bearer ${tokenDecoded}`,
       };
     }
   }
@@ -35,18 +35,14 @@ export default async function callAPI({
     data,
     headers: {
       ...headers,
-      'Content-Type': contentType
-        ? contentType
-        : data instanceof FormData
-          ? 'multipart/form-data'
-          : 'application/json',
+      'Content-Type': contentType ? contentType : 'application/json',
     },
   }).catch((err) => err.response);
 
   if (response.status > 300) {
     const res = {
       error: true,
-      message: response.data.message,
+      message: response.data.message || response.data,
       data: null,
     };
     return res;
@@ -55,7 +51,7 @@ export default async function callAPI({
   const { length } = Object.keys(response.data);
   const res = {
     error: false,
-    message: 'success',
+    message: response.data.message || 'success',
     data: length > 2 ? response.data : response.data.data,
   };
 

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import Layout from '@/components/ui/Layout';
-import { serviceShow, serviceUpdate } from '@/services/services';
-import { Button, TextField } from '@mui/material';
-import React, { useCallback, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
-import Cookies from 'js-cookie';
-import { useParams, useRouter } from 'next/navigation';
+import Layout from "@/components/ui/Layout";
+import { serviceShow, serviceUpdate } from "@/services/services";
+import { Button, TextField } from "@mui/material";
+import React, { useCallback, useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import Cookies from "js-cookie";
+import { useParams, useRouter } from "next/navigation";
 
 export default function ProductCategoryEdit() {
   const [isLoading, setIsLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [isError, setIsError] = useState<Record<string, boolean>>({});
   const [formValues, setFormValues] = useState({
-    name: '',
-    description: '',
+    name: "",
+    description: "",
   });
 
   const router = useRouter();
@@ -23,11 +23,11 @@ export default function ProductCategoryEdit() {
 
   const getProductCategory = useCallback(async () => {
     setFetching(true);
-    const response = await serviceShow('categories', id);
+    const response = await serviceShow("categories", id);
     if (!response.error) {
       setFormValues({
         name: response.data.name,
-        description: response.data.description || '',
+        description: response.data.description || "",
       });
     } else {
       toast.error(response.message);
@@ -51,17 +51,13 @@ export default function ProductCategoryEdit() {
     try {
       const submitData = new FormData(e.currentTarget);
 
-      const response = await serviceUpdate(
-        'categories',
-        submitData,
-        id
-      );
+      const response = await serviceUpdate("categories", submitData, id);
       if (response.error) {
-        if (response.message == 'Token has expired') {
-          Cookies.remove('token');
-          router.push('/');
+        if (response.message == "Token has expired") {
+          Cookies.remove("token");
+          router.push("/");
         } else if (response.message) {
-          if (typeof response.message === 'object') {
+          if (typeof response.message === "object") {
             Object.entries(response.message).forEach(([key, value]) => {
               if (Array.isArray(value)) {
                 setIsError((prevError) => ({ ...prevError, [key]: true }));
@@ -73,12 +69,12 @@ export default function ProductCategoryEdit() {
           }
         }
       } else {
-        toast.success(response.data.message);
-        router.push('/product-category');
+        toast.success(response.message);
+        router.push("/product-category");
       }
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Something went wrong';
+        error instanceof Error ? error.message : "Something went wrong";
       toast.error(message);
     } finally {
       setIsLoading(false);
